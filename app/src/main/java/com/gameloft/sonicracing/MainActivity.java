@@ -205,8 +205,11 @@ public class MainActivity extends Activity {
                     officialCheatMode = true;
                     Method mU = findStaticVoidMethod(hCls, "U");
                     if (mU != null) mU.invoke(null);
-                    Field fdd = findField(hCls, "dd", int.class);
-                    if (fdd != null) fdd.setInt(null, -1);
+                    String[] unlockFields = { "dd", "de", "df", "dg", "dh" };
+                    for (String fn : unlockFields) {
+                        Field f = findField(hCls, fn, int.class);
+                        if (f != null) f.setInt(null, -1);
+                    }
                 } catch (Throwable t) {
                     Log.e(TAG, "unlockAllContent error", t);
                 }
